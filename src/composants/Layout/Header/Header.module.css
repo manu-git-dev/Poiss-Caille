@@ -1,5 +1,7 @@
 .header {
-    height: 100px;
+    height: 80px;
+    padding: 10px;
+    background-color: var(--color-header-footer-bg);
 }
 
 .container-header {

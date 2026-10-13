@@ -6,7 +6,12 @@ export default function LignesPanier() {
   return (
     <>
       <div className={styles["lignes-panier"]}>
-        <Image src={"/images/produits/bobine-fil.png"} width={50} height={50} />
+        <Image
+          src={"/images/produits/bobine-fil.png"}
+          width={50}
+          height={50}
+          alt="image produit"
+        />
         <span className={styles["nom-article"]}>Nylon Transparent</span>
         <span className={styles["prix-article"]}>6,90 €</span>
         <button className={styles["boutons"]}>

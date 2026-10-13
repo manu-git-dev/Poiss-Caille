@@ -9,7 +9,7 @@
   border-radius: 80px;
   border: none;
   cursor: pointer;
-  height: 50px;
+  height: 40px;
   background-color: var(--color-accent-secondary);
   color: var(--color-surface);
 }

@@ -1,0 +1,81 @@
+.container-catalogue-id {
+  min-height: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid #e1e5dc;
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.bouton-retour {
+  position: sticky;
+  top: 0;
+}
+
+.reduction-article {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+
+  background-color: var(--color-accent);
+  width: 50px;
+  padding: 5px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.rupture-de-stock {
+  position: absolute;
+  top: 60px;
+  left: 16px;
+  z-index: 1;
+  color: var(--color-disabled-text);
+  background-color: var(--color-disabled-bg);
+  padding: 5px;
+  width: 140px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.categorie-article {
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.nom-article {
+  color: var(--color-primary);
+}
+
+.avis-article {
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.bloc-prix {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.prix-article-avant-reduction {
+  color: var(--color-text-secondary);
+  text-align: center;
+  font-size: var(--font-size-h3);
+  text-decoration: line-through;
+}
+
+.prix-article-apres-reduction {
+  color: var(--color-text);
+  text-align: center;
+  font-size: var(--font-size-price);
+  line-height: var(--line-height-price);
+  font-weight: var(--font-weight-bold);
+}
+
+.stock-article {
+  color: var(--color-text);
+  background-color: var(--color-secondary);
+  padding: 5px;
+  border-radius: 8px;
+  text-align: center;
+}

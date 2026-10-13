@@ -1,14 +1,13 @@
 :root {
-  
   /* Couleurs */
   --color-primary: #425531;
   --color-primary-hover: #2d3b22;
-  --color-secondary:#44A1A0;
-  --color-secondary-hover: #2B8382;
+  --color-secondary: #44a1a0;
+  --color-secondary-hover: #2b8382;
   --color-surface: #ffffff;
   --color-accent: #f28c28;
-  --color-accent-secondary:#DA812A;
-  --color-accent-secondary-hover:#C56C15;
+  --color-accent-secondary: #da812a;
+  --color-accent-secondary-hover: #c56c15;
   --color-disabled-bg: #e5e7eb;
   --color-disabled-text: #4b5563;
   --color-text: #111827;
@@ -16,6 +15,8 @@
   --color-border: #7a8375;
   --color-error: #b42318;
   --color-success: #25643b;
+  --color-page-bg: #f6f7f3;
+  --color-header-footer-bg: #eef1e9;
 
   /* Tailles de texte */
   --font-size-h1: 40px;
@@ -60,7 +61,6 @@ h3 {
   line-height: var(--line-height-h3);
 }
 
-
 * {
   box-sizing: border-box;
   padding: 0;
@@ -76,7 +76,9 @@ body {
   font-weight: var(--font-weight-regular);
   height: 100dvh;
   overflow: hidden;
+  background-color: var(--color-page-bg);
 }
+
 
 main {
   flex: 1;
@@ -87,5 +89,5 @@ main {
 
 a {
   text-decoration: none;
-  color:var(--color-text);
+  color: var(--color-text);
 }

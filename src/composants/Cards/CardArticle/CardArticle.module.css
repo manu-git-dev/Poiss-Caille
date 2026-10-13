@@ -1,44 +1,54 @@
 .card-article {
-    color: var(--color-text);
-    display: grid;
-    gap: 8px;
-    border-radius: 12px;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    height: 520px;
-    width: 300px;
-    max-width: 100%;
-    padding: 16px;
-    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.15);
-    background-color: var(--color-surface);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 12px;
+  height: 460px;
+  padding: 16px;
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.15);
+  background-color: var(--color-surface);
+  position: relative;
+}
+.card-article > button {
+  margin-top: auto;
 }
 
 .card-article p {
-    margin: 0;
+  margin: 0;
 }
 
 .reduction-article {
-    background-color: var(--color-accent);
-    width: 50px;
-    padding: 5px;
-    border-radius: 8px;
-    text-align: center;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+
+  background-color: var(--color-accent);
+  width: 50px;
+  padding: 5px;
+  border-radius: 8px;
+  text-align: center;
 }
 
 .rupture-de-stock {
-    color: var(--color-disabled-text);
-    background-color: var(--color-disabled-bg);
-    padding: 5px;
-    width: 140px;
-    border-radius: 8px;
-    text-align: center;
+  position: absolute;
+  top: 60px;
+  left: 16px;
+  z-index: 1;
+  color: var(--color-disabled-text);
+  background-color: var(--color-disabled-bg);
+  padding: 5px;
+  width: 140px;
+  border-radius: 8px;
+  text-align: center;
 }
 
 .image-article {
-    width: 100%;
-    height: 180px;
-    object-fit: contain;
-    display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  display: block;
 }
 
 .image-article:focus-visible {
@@ -47,47 +57,46 @@
 }
 
 .categorie-article {
-    text-align: center;
-    color: var(--color-text-secondary);
+  text-align: center;
+  color: var(--color-text-secondary);
 }
 
 .nom-article {
-    text-align: center;
-    color: var(--color-primary);
+  text-align: center;
+  color: var(--color-primary);
 }
 
 .avis-article {
-    color: var(--color-text-secondary);
-    text-align: center;
+  color: var(--color-text-secondary);
+  text-align: center;
 }
 
 .bloc-prix {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
 }
 
 .prix-article-avant-reduction {
-    color: var(--color-text-secondary);
-    text-align: center;
-    font-size: var(--font-size-h3);
-    text-decoration: line-through;
+  color: var(--color-text-secondary);
+  text-align: center;
+  font-size: var(--font-size-h3);
+  text-decoration: line-through;
 }
 
 .prix-article-apres-reduction {
-    color: var(--color-text);
-    text-align: center;
-    font-size: var(--font-size-price);
-    line-height: var(--line-height-price);
-    font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  text-align: center;
+  font-size: var(--font-size-price);
+  line-height: var(--line-height-price);
+  font-weight: var(--font-weight-bold);
 }
 
 .stock-article {
-    color: var(--color-text);
-    background-color: var(--color-secondary);
-    padding: 5px;
-    border-radius: 8px;
-    text-align: center;
+  color: var(--color-text);
+  background-color: var(--color-secondary);
+  padding: 5px;
+  border-radius: 8px;
+  text-align: center;
 }
-

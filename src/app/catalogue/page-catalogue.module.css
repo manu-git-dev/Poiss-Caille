@@ -1,6 +1,12 @@
-.bloc-input-bouton {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 20px 0px;
+.container-page-catalogue {
+  min-height: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid #e1e5dc;
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.filtre-categorie {
+  position: sticky;
+  top: 0;
 }

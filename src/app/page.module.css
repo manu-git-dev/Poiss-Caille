@@ -3,8 +3,11 @@
   flex-direction: column;
   justify-content: center;
   min-height: 100%;
-  padding-top: 24px;
-  padding-bottom: 24px;
+  background-color: var(--color-surface);
+  border: 1px solid #E1E5DC;
+  border-radius: 16px;
+  padding: 32px;
+
 }
 
 .section-page-accueil {
@@ -17,6 +20,7 @@
   background-position: center;
   background-repeat: no-repeat;
   border-radius: 8px;
+  
 }
 
 .bloc-hero-accueil {

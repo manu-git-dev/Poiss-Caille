@@ -1,6 +1,7 @@
 import BoutonPrincipal from "@/composants/Boutons/BoutonPrincipal/BoutonPrincipal";
 import styles from "./CardArticle.module.css";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function CardArticle({ article }) {
   const prixPromo =
@@ -17,14 +18,15 @@ export default function CardArticle({ article }) {
       {article.stock_article === 0 ? (
         <p className={styles["rupture-de-stock"]}>Rupture de stock</p>
       ) : null}
-
-      <Image
-        src={article.image_article}
-        alt={article.nom_article}
-        width={300}
-        height={300}
-        className={styles["image-article"]}
-      />
+      <Link href={`/catalogue/${article.id_article}`}>
+        <Image
+          src={article.image_article}
+          alt={article.nom_article}
+          width={300}
+          height={300}
+          className={styles["image-article"]}
+        />
+      </Link>
       <p className={styles["categorie-article"]}>{article.nom_categorie}</p>
       <h3 className={styles["nom-article"]}>{article.nom_article}</h3>
       <p className={styles["avis-article"]}>Aucun Avis</p>
@@ -49,8 +51,11 @@ export default function CardArticle({ article }) {
           Plus que {article.stock_article} exemplaires en stock
         </p>
       ) : null}
-      {article.stock_article === 0 ? <BoutonPrincipal texte="Victime de son succès.." etat="indisponible"/> : <BoutonPrincipal />}
-      
+      {article.stock_article === 0 ? (
+        <BoutonPrincipal texte="Victime de son succès.." etat="indisponible" />
+      ) : (
+        <BoutonPrincipal />
+      )}
     </article>
   );
 }

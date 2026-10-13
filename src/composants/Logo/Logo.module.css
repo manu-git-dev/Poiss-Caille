@@ -9,18 +9,18 @@
 
 .image-logo {
     display: block;
-    height: 100px;
-    width: 100px;
+    height: 60px;
+    width: 60px;
 }
 .texte-logo {
     display: flex;
     position: absolute;
     margin: 0px;
-    left: 30%;
+    left: 15%;
     right: 0;
     bottom: 0;
 
     font-weight: var(--font-weight-bold);
-    font-size: var(--font-size-h2);
+    font-size: 24px;
     color: var(--color-primary)
 }

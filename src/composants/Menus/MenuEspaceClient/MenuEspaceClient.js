@@ -13,10 +13,12 @@ export default function MenuEspaceClient() {
       </Dropdown.Toggle>
 
       <Dropdown.Menu className={styles["espace-client-menu"]}>
-        <Link href="connexion">
+        <Link href="/connexion">
         <BoutonPrincipal texte="Connexion"/>
         </Link>
+        <Link href="/inscription">
         <BoutonSecondaire texte={"S'inscrire"}/>
+        </Link>
       </Dropdown.Menu>
     </Dropdown>
   );
