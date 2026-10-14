@@ -12,7 +12,6 @@ export default function InscriptionClient() {
 
   async function gererInscription(event) {
     event.preventDefault();
-    console.log("Inscription déclenchée");
 
     setMessageErreur("");
     setEnCours(true);

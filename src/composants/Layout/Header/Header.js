@@ -4,8 +4,11 @@ import Logo from "@/composants/Logo/Logo";
 import MenuEspaceClient from "@/composants/Menus/MenuEspaceClient/MenuEspaceClient";
 import styles from "./Header.module.css";
 import Link from "next/link";
+import { getSession } from "@/lib/session";
 
-export default function Header() {
+
+export default async function Header() {
+  const session = await getSession();
   return (
     <>
       <header className={styles["header"]}>
@@ -17,7 +20,7 @@ export default function Header() {
             <Link href="">A propos</Link>
           </nav>
           <div className={styles["bloc-espace-client-panier"]}>
-            <MenuEspaceClient />
+            <MenuEspaceClient session = {session}/>
             <BoutonPanier />
           </div>
         </Container>
