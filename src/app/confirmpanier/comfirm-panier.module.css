@@ -1,0 +1,22 @@
+.lignes-recapitulatif {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: white;
+  align-items: center;
+}
+
+.en-tete {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: white;
+  align-items: center;
+}
+
+.nom-article {
+}
+
+.prix-article {
+}
+
+.quantite-article {
+}

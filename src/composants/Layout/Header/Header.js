@@ -21,7 +21,7 @@ export default async function Header() {
           </nav>
           <div className={styles["bloc-espace-client-panier"]}>
             <MenuEspaceClient session = {session}/>
-            <BoutonPanier />
+            <BoutonPanier session = {session} />
           </div>
         </Container>
       </header>

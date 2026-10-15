@@ -1,9 +1,13 @@
+"use client";
+
 import BoutonPrincipal from "@/composants/Boutons/BoutonPrincipal/BoutonPrincipal";
 import styles from "./CardArticle.module.css";
 import Image from "next/image";
 import Link from "next/link";
+import { usePanier } from "@/context/PanierContext";
 
 export default function CardArticle({ article }) {
+  const { ajouterAuPanier } = usePanier();
   const prixPromo =
     article.prix_article -
     (article.prix_article * article.promotion_article) / 100;
@@ -54,7 +58,7 @@ export default function CardArticle({ article }) {
       {article.stock_article === 0 ? (
         <BoutonPrincipal texte="Victime de son succès.." etat="indisponible" />
       ) : (
-        <BoutonPrincipal />
+        <BoutonPrincipal onClick={() => ajouterAuPanier(article)}/>
       )}
     </article>
   );

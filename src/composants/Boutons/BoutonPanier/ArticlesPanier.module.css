@@ -1,9 +1,8 @@
 .lignes-panier {
-    display: flex;
+    display: grid;
+    grid-template-columns: 50px 200px 80px 40px 50px 40px 50px;
     padding: 5px;
-    width: 500px;
-    gap:20px;
-    justify-content: center;
+    justify-items: center;
     align-items: center;
 }
 
@@ -17,5 +16,9 @@
 .bouton-suppr {
     border: none;
     background-color: white;
+}
+
+.nom-article {
+    font-size: 14px;
 }
 

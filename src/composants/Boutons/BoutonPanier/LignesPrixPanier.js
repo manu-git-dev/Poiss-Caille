@@ -1,22 +1,38 @@
+"use client";
+import Link from "next/link";
 import BoutonPrincipal from "../BoutonPrincipal/BoutonPrincipal";
-import styles from "./LignesPrixPanier.module.css"
-export default function LignesPrixPanier() {
+import styles from "./LignesPrixPanier.module.css";
+import { usePanier } from "@/context/PanierContext";
+export default function LignesPrixPanier({ session }) {
+  const estConnecte = Boolean(session);
+  const { panier, prixArticles, fraisLivraison, prixTotal } = usePanier();
+
   return (
     <>
       <div className={styles["bloc-frais-livraison"]}>
         <div>
-          <span> + Frais de livraison : </span>
-          <span>9,00 €</span>
-        </div>
-      </div>
-      <div className={styles["bloc-prix-total"]}>
-        <div>
-          <span>Total à régler : </span>
-          <span>15,90 €</span>
+          {prixTotal < 50 ? (
+            <>
+              <span> + Frais de livraison : </span>
+              <span>9,00 €</span>
+            </>
+          ) : null}
         </div>
       </div>
       <div className={styles["div-btn"]}>
-        <BoutonPrincipal texte="Valider le panier - 15,90 €" />
+        {!estConnecte ? (
+          <Link href={"/connexion"}>
+            <BoutonPrincipal
+              texte={`Total à payer - ${prixTotal.toFixed(2)} €`}
+            />
+          </Link>
+        ) : (
+          <Link href={"/confirmpanier"}>
+            <BoutonPrincipal
+              texte={`Total à payer - ${prixTotal.toFixed(2)} €`}
+            />
+          </Link>
+        )}
       </div>
     </>
   );
