@@ -19,9 +19,6 @@ export default async function infosArticle({ params }) {
   );
 
   const article = articles[0];
-  const prixPromo =
-    article.prix_article -
-    (article.prix_article * article.promotion_article) / 100;
 
   return (
     <Container className={styles["container-catalogue-id"]}>
@@ -43,20 +40,9 @@ export default async function infosArticle({ params }) {
           <h3 className={styles["nom-article"]}>{article.nom_article}</h3>
           <span>Aucun avis</span>
           <div className={styles["bloc-prix"]}>
-            {article.promotion_article === 0 ? (
-              <span className={styles["prix-article-apres-reduction"]}>
-                {article.prix_article} €
-              </span>
-            ) : (
-              <>
-                <s className={styles["prix-article-avant-reduction"]}>
-                  {article.prix_article} €
-                </s>{" "}
-                <span className={styles["prix-article-apres-reduction"]}>
-                  {prixPromo.toFixed(2)} €
-                </span>
-              </>
-            )}
+            <span className={styles["prix-article-apres-reduction"]}>
+              {Number(article.prix_article).toFixed(2)} €
+            </span>
           </div>
           <BoutonPrincipal />
         </div>

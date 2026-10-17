@@ -10,7 +10,7 @@ export default function Home() {
       <Container className={styles["container-page-accueil"]}>
         <section className={styles["section-page-accueil"]}>
           <div className={styles["bloc-hero-accueil"]}>
-            <h1>Bienvenue sur Poiss'Caille, vente d'articles de pêche !</h1>
+            <h1>Bienvenue sur Poiss&apos;Caille, vente d&apos;articles de pêche !</h1>
             <Link href={"/catalogue"}>
             <BoutonPrincipal texte="Découvrir le catalogue" />
             </Link>

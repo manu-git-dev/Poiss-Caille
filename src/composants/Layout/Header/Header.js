@@ -1,10 +1,10 @@
 import { Container } from "react-bootstrap";
-import BoutonPanier from "@/composants/Boutons/BoutonPanier/BoutonPanier";
 import Logo from "@/composants/Logo/Logo";
 import MenuEspaceClient from "@/composants/Menus/MenuEspaceClient/MenuEspaceClient";
 import styles from "./Header.module.css";
 import Link from "next/link";
 import { getSession } from "@/lib/session";
+import BoutonPanier from "@/composants/Panier/BoutonPanier";
 
 
 export default async function Header() {

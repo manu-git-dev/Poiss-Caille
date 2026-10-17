@@ -1,13 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import styles from "./comfirm-panier.module.css";
+import styles from "./confirm-panier.module.css";
 
-export default function InfosCommande({articlePanier}) {
-
-  const prixPromo =
-    articlePanier.prix_article -
-    (articlePanier.prix_article * articlePanier.promotion_article) / 100;
+export default function InfosCommande({ articlePanier }) {
   return (
     <>
       <div className={styles["lignes-recapitulatif"]}>
@@ -21,10 +17,7 @@ export default function InfosCommande({articlePanier}) {
           {articlePanier.nom_article}
         </span>
         <span className={styles["prix-article"]}>
-          {articlePanier.promotion_article === 0
-            ? articlePanier.prix_article
-            : prixPromo.toFixed(2)}{" "}
-          €
+          {articlePanier.prix_article}€
         </span>
 
         <span className={styles["quantite-article"]}>

@@ -1,5 +1,5 @@
 .bouton-panier {
-  composes: base from "../BoutonBase.module.css";
+  composes: base from "../Boutons/BoutonBase.module.css";
   display: flex;
   flex-direction: row;
   align-items: center;

@@ -5,8 +5,8 @@ export default function Footer() {
   return (
     <footer className={styles["footer"]}>
       <Container className={styles["container-footer"]}>
-        <img src="/icons/icon-livraison.png" />
-        <span>Livraison offerte dès 50 € d'achat // Aucun réel achat</span>
+        <img src="/icons/icon-livraison.png" alt="Camionnette de livraison" />
+        <span>Boutique fictive réalisée dans le cadre du titre professionnel DWWM</span>
       </Container>
     </footer>
   );

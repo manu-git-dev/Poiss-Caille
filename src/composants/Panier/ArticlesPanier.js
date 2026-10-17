@@ -1,14 +1,10 @@
 "use client";
 import Image from "next/image";
 import styles from "./ArticlesPanier.module.css";
-import { usePanier } from "@/context/PanierContext";
 
 export default function ArticlePanier({ articlePanier }) {
   const { augmenterQuantite, diminuerQuantite, supprimerDuPanier } =
     usePanier();
-  const prixPromo =
-    articlePanier.prix_article -
-    (articlePanier.prix_article * articlePanier.promotion_article) / 100;
   return (
     <>
       <div className={styles["lignes-panier"]}>
@@ -68,3 +64,6 @@ export default function ArticlePanier({ articlePanier }) {
     </>
   );
 }
+  const prixPromo =
+    articlePanier.prix_article -
+    (articlePanier.prix_article * articlePanier.promotion_article) / 100;
