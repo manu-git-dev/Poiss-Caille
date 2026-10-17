@@ -4,8 +4,10 @@ import BoutonPrincipal from "@/composants/Boutons/BoutonPrincipal/BoutonPrincipa
 import styles from "./CardArticle.module.css";
 import Image from "next/image";
 import Link from "next/link";
+import { usePanier } from "@/context/PanierContext";
 
 export default function CardArticle({ article }) {
+  const {ajouterArticle} =  usePanier();
   return (
     <article className={styles["card-article"]}>
       <Link href={`/catalogue/${article.id_article}`}>
@@ -25,7 +27,7 @@ export default function CardArticle({ article }) {
           {Number(article.prix_article).toFixed(2)} €
         </span>
       </div>
-      <BoutonPrincipal texte="Ajouter au panier"  />
+      <BoutonPrincipal texte="Ajouter au panier" onClick={() => ajouterArticle(article)}  />
     </article>
   );
 }

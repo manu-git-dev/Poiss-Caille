@@ -1,10 +1,10 @@
 "use client";
 import Image from "next/image";
-import styles from "./ArticlesPanier.module.css";
+import styles from "./ArticlePanier.module.css";
+import { usePanier } from "@/context/PanierContext";
 
 export default function ArticlePanier({ articlePanier }) {
-  const { augmenterQuantite, diminuerQuantite, supprimerDuPanier } =
-    usePanier();
+  const {augmenterQuantite,diminuerQuantite,supprimerDuPanier} = usePanier();
   return (
     <>
       <div className={styles["lignes-panier"]}>
@@ -18,10 +18,7 @@ export default function ArticlePanier({ articlePanier }) {
           {articlePanier.nom_article}
         </span>
         <span className={styles["prix-article"]}>
-          {articlePanier.promotion_article === 0
-            ? articlePanier.prix_article
-            : prixPromo.toFixed(2)}{" "}
-          €
+          {articlePanier.prix_article}€
         </span>
         <button
           className={styles["boutons"]}
@@ -40,7 +37,6 @@ export default function ArticlePanier({ articlePanier }) {
         <button
           className={styles["boutons"]}
           onClick={() => augmenterQuantite(articlePanier.id_article)}
-          disabled={articlePanier.quantite >= articlePanier.stock_article}
         >
           <Image
             src={"/icons/add.png"}
@@ -64,6 +60,3 @@ export default function ArticlePanier({ articlePanier }) {
     </>
   );
 }
-  const prixPromo =
-    articlePanier.prix_article -
-    (articlePanier.prix_article * articlePanier.promotion_article) / 100;

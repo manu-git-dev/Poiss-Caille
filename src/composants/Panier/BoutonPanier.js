@@ -1,8 +1,13 @@
 "use client";
 import { Dropdown } from "react-bootstrap";
 import styles from "./BoutonPanier.module.css";
+import { usePanier } from "@/context/PanierContext";
+import ArticlePanier from "./ArticlePanier";
+import LignesPrixPanier from "./LignesPrixPanier";
 
-export default function BoutonPanier() {
+export default function BoutonPanier({ session }) {
+  const { panier } = usePanier();
+
   return (
     <>
       <Dropdown>
@@ -11,7 +16,13 @@ export default function BoutonPanier() {
           <span>Panier</span>
         </Dropdown.Toggle>
         <Dropdown.Menu className={styles["espace-client-menu"]}>
-          <span>Le panier est en cours de création.</span>
+          {panier.map((articlePanier) => (
+            <ArticlePanier
+              key={articlePanier.id_article}
+              articlePanier={articlePanier}
+            />
+          ))}
+          <LignesPrixPanier session={session} />
         </Dropdown.Menu>
       </Dropdown>
     </>
