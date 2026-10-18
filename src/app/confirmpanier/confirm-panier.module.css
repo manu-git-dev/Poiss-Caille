@@ -1,15 +1,14 @@
-.lignes-recapitulatif {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background-color: white;
-  align-items: center;
+.container-page {
+  min-height: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid #e1e5dc;
+  border-radius: 16px;
+  padding: 32px;
 }
 
-.en-tete {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background-color: white;
-  align-items: center;
+.bouton-retour {
+  position: sticky;
+  top: 0;
 }
 
 .nom-article {

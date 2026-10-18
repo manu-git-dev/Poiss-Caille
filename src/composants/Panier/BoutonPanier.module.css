@@ -21,3 +21,9 @@
   text-underline-offset: 3px;
 }
 
+.espace-client-menu {
+  min-width: 320px;
+  padding: 10px;
+}
+
+

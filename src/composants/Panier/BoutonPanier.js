@@ -15,7 +15,7 @@ export default function BoutonPanier({ session }) {
           <img src="/icons/icon-panier.png" alt="test" />
           <span>Panier</span>
         </Dropdown.Toggle>
-        <Dropdown.Menu className={styles["espace-client-menu"]}>
+        <Dropdown.Menu className={styles["menu-panier"]}>
           {panier.map((articlePanier) => (
             <ArticlePanier
               key={articlePanier.id_article}

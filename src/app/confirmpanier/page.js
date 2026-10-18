@@ -1,15 +1,12 @@
-import { Container, Form } from "react-bootstrap";
-import ConfirmPanier from "./confirmPanier";
+import { Container } from "react-bootstrap";
+import styles from "./confirm-panier.module.css";
+import PageConfirmPanier from "./page-confirm-panier";
+
 
 export default function pageConfirmPanier() {
   return (
-    <Container>
-      <h1>Récupilatif de votre commande : </h1>
-
-      <div>
-        <ConfirmPanier/>
-
-      </div>
+    <Container className={styles["container-page"]}>
+      <PageConfirmPanier/>
     </Container>
   );
 }

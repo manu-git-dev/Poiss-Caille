@@ -19,14 +19,16 @@ export default function LignesPrixPanier({ session }) {
               {!estConnecte ? (
                 <Link href={"/connexion"}>
                   <BoutonPrincipal
-                    texte={`Total à payer - ${prixTotalPanier.toFixed(2)} €`}
+                    texte={`Valider le panier - ${prixTotalPanier.toFixed(2)} €`}
                   />
                 </Link>
               ) : (
                 <Link href={"/confirmpanier"}>
-                  <BoutonPrincipal
-                    texte={`Total à payer - ${prixTotalPanier.toFixed(2)} €`}
-                  />
+                  <div className="row col-12">
+                    <BoutonPrincipal
+                      texte={`Valider le panier - ${prixTotalPanier.toFixed(2)} €`}
+                    />
+                  </div>
                 </Link>
               )}
             </div>
