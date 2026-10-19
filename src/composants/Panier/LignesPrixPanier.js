@@ -4,7 +4,7 @@ import styles from "./LignesPrixPanier.module.css";
 import BoutonPrincipal from "../Boutons/BoutonPrincipal/BoutonPrincipal";
 import { usePanier } from "@/context/PanierContext";
 
-export default function LignesPrixPanier({ session }) {
+export default function LignesPrixPanier({ session, setMenuOuvert }) {
   const estConnecte = Boolean(session);
   const { panier, prixTotalPanier } = usePanier();
 
@@ -20,13 +20,15 @@ export default function LignesPrixPanier({ session }) {
                 <Link href={"/connexion"}>
                   <BoutonPrincipal
                     texte={`Valider le panier - ${prixTotalPanier.toFixed(2)} €`}
+                    onClick={() => setMenuOuvert(false)}
                   />
                 </Link>
               ) : (
                 <Link href={"/confirmpanier"}>
                   <div className="row col-12">
                     <BoutonPrincipal
-                      texte={`Valider le panier - ${prixTotalPanier.toFixed(2)} €`}
+                      texte={`Valider le panier - ${prixTotalPanier.toFixed(2)} €`} 
+                      onClick={() => setMenuOuvert(false)}
                     />
                   </div>
                 </Link>

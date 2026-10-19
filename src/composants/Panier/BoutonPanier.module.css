@@ -17,13 +17,26 @@
 .bouton-panier:hover {
   background-color: var(--color-accent-secondary-hover);
   text-decoration: underline;
-  color:var(--color-surface);
+  color: var(--color-surface);
   text-underline-offset: 3px;
 }
 
-.espace-client-menu {
-  min-width: 320px;
+.menu-panier {
+  min-width: 540px;
+  padding: 10px;
+}
+
+.menu-panier-vide {
+  min-width: 250px;
   padding: 10px;
 }
 
 
+.bouton-panier:focus,
+.bouton-panier:active,
+.bouton-panier:global(.show),
+:global(.show) > .bouton-panier {
+  background-color: var(--color-accent-secondary) !important;
+  color: var(--color-surface) !important;
+  box-shadow: none !important;
+}

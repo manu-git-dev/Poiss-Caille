@@ -45,13 +45,31 @@ export default function MenuEspaceClient({ session }) {
         )}
         {estConnecte && !estAdmin && (
           <>
-            <BoutonPrincipal texte="Déconnexion" onClick={gererDeconnexion} />
+            <Link
+              href={"/historiquecommandes"}
+              onClick={() => setMenuOuvert(false)}
+            >
+              Historique des commandes
+            </Link>
+            <BoutonPrincipal
+              texte="Déconnexion"
+              onClick={() => {
+                gererDeconnexion();
+                setMenuOuvert(false);
+              }}
+            />
           </>
         )}
 
         {estConnecte && estAdmin && (
           <>
-            <BoutonPrincipal texte="Déconnexion" onClick={gererDeconnexion} />
+            <BoutonPrincipal
+              texte="Déconnexion"
+              onClick={() => {
+                gererDeconnexion();
+                setMenuOuvert(false);
+              }}
+            />
           </>
         )}
       </Dropdown.Menu>

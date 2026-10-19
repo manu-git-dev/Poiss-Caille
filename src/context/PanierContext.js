@@ -46,15 +46,17 @@ export default function PanierProvider({ children }) {
 
   function supprimerDuPanier(idArticle) {
     setPanier((articleActuels) => {
-      return articleActuels.filter((ligne) => (
-        ligne.id_article !== idArticle
-      ));
+      return articleActuels.filter((ligne) => ligne.id_article !== idArticle);
     });
   }
-  const prixTotalPanier = panier.reduce((somme, article) =>
-  somme + Number(article.prix_article)  * article.quantite, 0,
-  );
 
+  function reinitialiserPanier() {
+    setPanier([]);
+  }
+  const prixTotalPanier = panier.reduce(
+    (somme, article) => somme + Number(article.prix_article) * article.quantite,
+    0,
+  );
 
   return (
     <PanierContexte.Provider
@@ -64,6 +66,7 @@ export default function PanierProvider({ children }) {
         augmenterQuantite,
         diminuerQuantite,
         supprimerDuPanier,
+        reinitialiserPanier,
         prixTotalPanier,
       }}
     >

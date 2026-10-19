@@ -10,12 +10,13 @@ export default function PageConfirmPanier() {
   const { panier } = usePanier();
   return (
     <>
-      <h2>Récupilatif de votre commande : </h2>
+      {" "}
       <div className={styles["bouton-retour"]}>
         <Link href={"/catalogue"}>
           <BoutonSecondaire texte="Poursuivre mes achats" />
         </Link>
       </div>
+      <h2>Récupilatif de votre commande : </h2>
       {panier.length === 0 ? (
         <span>Votre panier est vide...</span>
       ) : (

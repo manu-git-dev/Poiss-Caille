@@ -2,13 +2,13 @@
 
 import BoutonPrincipal from "@/composants/Boutons/BoutonPrincipal/BoutonPrincipal";
 import { usePanier } from "@/context/PanierContext";
-import { Form, Modal, ModalBody, ModalDialog, Spinner } from "react-bootstrap";
+import { Form, Modal, ModalBody, Spinner } from "react-bootstrap";
 import { useState } from "react";
 export default function LivraisonAchat() {
   const [modalOuverte, setModalOuverte] = useState(false);
   const [paiementEnCours, setPaiementEnCours] = useState(false);
   const [totalPaye, setTotalPaye] = useState(null);
-  const { prixTotalPanier, panier } = usePanier();
+  const { prixTotalPanier, panier, reinitialiserPanier } = usePanier();
   const idArticleQuantite = panier.map((article) => ({
     idArticle: article.id_article,
     quantite: article.quantite,
@@ -27,10 +27,16 @@ export default function LivraisonAchat() {
       setTimeout(resoudre, 2000);
     });
     setPaiementEnCours(false);
-        await new Promise((resoudre) => {
+    await new Promise((resoudre) => {
       setTimeout(resoudre, 1000);
     });
-    setModalOuverte(false);
+    if (reponse.ok) {
+      setModalOuverte(false);
+      reinitialiserPanier();
+    } else {
+      setModalOuverte(false);
+      console.log(resultat.message);
+    }
   }
   return (
     <>
@@ -68,7 +74,7 @@ export default function LivraisonAchat() {
           />
         </Form.Group>{" "}
       </Form>
-      <div className={`col-12 d-flex justify-content-center}`}>
+      <div className={`col-12 d-flex justify-content-center`}>
         <BoutonPrincipal
           texte={`Proceder au payement - ${prixTotalPanier.toFixed(2)} €`}
           onClick={procederPayement}
@@ -76,7 +82,11 @@ export default function LivraisonAchat() {
       </div>
       <Modal show={modalOuverte} centered>
         <Modal.Header>
-          <Modal.Title>{paiementEnCours ? "Payement en cours" : "Transaction effectuée" } </Modal.Title>
+          <Modal.Title>
+            {paiementEnCours
+              ? "Payement en cours"
+              : "Transaction effectuée"}{" "}
+          </Modal.Title>
         </Modal.Header>
         <ModalBody>
           {paiementEnCours ? <Spinner /> : `Vous avez payé ${totalPaye} €`}
