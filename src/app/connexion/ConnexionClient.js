@@ -45,8 +45,8 @@ export default function ConnexionClient() {
         <section>
           <h1>Connexion</h1>
         </section>
-        <div className={styles["bloc-central"]}>
-          <Form className={styles[""]} onSubmit={gererConnexion}>
+        <div className="col col-12 d-flex justify-content-center">
+          <Form className="col col-6" onSubmit={gererConnexion}>
             <Form.Group className="mb-3 ">
               <Form.Label>Adresse-mail :</Form.Label>
               <Form.Control
@@ -63,14 +63,14 @@ export default function ConnexionClient() {
                 name="motDePasse"
               />
             </Form.Group>{" "}
-            <div className={styles["bloc-bouton"]}>
+            <div>
               <div>
                 <span>Pas de compte chez nous ? </span>
                 <Link href={"/inscription"} className={styles["lien"]}>
                   Cliquez-ici
                 </Link>
               </div>
-              <div className={styles["bloc-bouton"]}>
+              <div className="d-flex justify-content-center mt-4">
                 <BoutonPrincipal
                   texte={enCours ? "Connexion..." : "Connexion"}
                   type="submit"

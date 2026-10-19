@@ -1,35 +1,16 @@
 .bloc-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.bloc-central {
-  width: min(100%, 500px);
-  padding: 40px;
-}
-.bloc-connexion {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-height: 100%;
   background-color: var(--color-surface);
   border: 1px solid #e1e5dc;
   border-radius: 16px;
   padding: 32px;
+  height: 100%;
 }
+
+
 
 .lien {
   color: blue;
 }
 
-.formulaire {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
 
-.bloc-bouton {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
+

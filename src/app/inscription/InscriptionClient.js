@@ -9,6 +9,7 @@ export default function InscriptionClient() {
   const router = useRouter();
   const [messageErreur, setMessageErreur] = useState("");
   const [enCours, setEnCours] = useState(false);
+  const [inscriptionValide, setInscriptionValide] = useState(false);
 
   async function gererInscription(event) {
     event.preventDefault();
@@ -44,14 +45,15 @@ export default function InscriptionClient() {
       setMessageErreur(donnees.message);
       return;
     }
-    router.push("/connexion");
+
+    router.push("/inscriptionvalide");
   }
   return (
     <>
       <section>
         <h1>Inscription</h1>
       </section>
-      <Form className="row col-12" onSubmit={gererInscription}>
+      <Form className="row col-12 d-flex justify-content-center" onSubmit={gererInscription}>
         <div className="col col-6">
           <Form.Group className="mb-3 ">
             <Form.Label>Prénom :</Form.Label>
@@ -69,8 +71,6 @@ export default function InscriptionClient() {
               name="mail"
             />
           </Form.Group>
-        </div>
-        <div className="col col-6">
           <Form.Group className="mb-3 ">
             <Form.Label>Mot de passe : </Form.Label>
             <Form.Control
@@ -89,7 +89,7 @@ export default function InscriptionClient() {
           </Form.Group>{" "}
         </div>
         <div
-          className={`col-12 d-flex justify-content-center ${styles["bloc-bouton"]}`}
+          className={`col-12 d-flex justify-content-center mt-4 ${styles["bloc-bouton"]}`}
         >
           <BoutonPrincipal texte="S'inscrire" type="submit" />
           <ToastContainer position="" className="">
