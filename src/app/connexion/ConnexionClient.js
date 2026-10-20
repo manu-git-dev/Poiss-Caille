@@ -43,10 +43,10 @@ export default function ConnexionClient() {
     <>
       <div className={styles["bloc-connexion"]}>
         <section>
-          <h1>Connexion</h1>
+          <h1 className="text-center mb-4">Connexion</h1>
         </section>
-        <div className="col col-12 d-flex justify-content-center">
-          <Form className="col col-6" onSubmit={gererConnexion}>
+        <div className={`${styles["bloc-formulaire"]} col-12 d-flex justify-content-center`}>
+          <Form className={`${styles["formulaire"]} col col-6`} onSubmit={gererConnexion}>
             <Form.Group className="mb-3 ">
               <Form.Label>Adresse-mail :</Form.Label>
               <Form.Control
@@ -83,3 +83,5 @@ export default function ConnexionClient() {
     </>
   );
 }
+
+

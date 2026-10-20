@@ -7,12 +7,20 @@ import CardArticle from "@/composants/Cards/CardArticle/CardArticle";
 
 export default function CatalogueClient({ articles, categories }) {
   const [inputRecherche, setInputRecherche] = useState("");
+  const [filtreCategorie, setFiltreCategorie] = useState([]);
 
-  const articlesFiltres = articles.filter((article) =>
-    article.nom_article.toLowerCase().includes(inputRecherche.toLowerCase()),
-  );
-  
-  
+  const articlesFiltres = articles.filter((article) => {
+    const correspondRecherche = article.nom_article
+      .toLowerCase()
+      .includes(inputRecherche.toLowerCase());
+
+    const correspondCategorie =
+      filtreCategorie.length === 0 ||
+      filtreCategorie.includes(article.id_categorie);
+
+    return correspondRecherche && correspondCategorie;
+  });
+
   return (
     <>
       <section className="">
@@ -21,7 +29,6 @@ export default function CatalogueClient({ articles, categories }) {
         <div className="row g-2 align-items-center justify-content-center">
           <div className="col-8">
             <Form.Control
-              
               type="search"
               value={inputRecherche}
               onChange={(event) => setInputRecherche(event.target.value)}
@@ -39,7 +46,23 @@ export default function CatalogueClient({ articles, categories }) {
           <div className={styles["filtre-categorie"]}>
             <p className="">Filtrer par catégories :</p>
             {categories.map((categorie) => (
-              <FormCheck key={categorie.id_categorie} label={categorie.nom_categorie} className="mb-2" />
+              <FormCheck
+                key={categorie.id_categorie}
+                label={categorie.nom_categorie}
+                className="mb-2"
+                value={categorie.id_categorie}
+                onChange={(event) => {
+                  const idCategorie = Number(event.target.value);
+
+                  if (event.target.checked) {
+                    setFiltreCategorie([...filtreCategorie, idCategorie]);
+                  } else {
+                    setFiltreCategorie(
+                      filtreCategorie.filter((id) => id !== idCategorie),
+                    );
+                  }
+                }}
+              />
             ))}
           </div>
         </aside>
@@ -53,6 +76,7 @@ export default function CatalogueClient({ articles, categories }) {
                 <CardArticle article={article} />
               </div>
             ))}
+            {articlesFiltres.length === 0 ? <span>Aucun résultat.</span> : null}
           </div>
         </section>
       </div>

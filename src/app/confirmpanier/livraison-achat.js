@@ -4,6 +4,7 @@ import BoutonPrincipal from "@/composants/Boutons/BoutonPrincipal/BoutonPrincipa
 import { usePanier } from "@/context/PanierContext";
 import { Form, Modal, ModalBody, Spinner } from "react-bootstrap";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 export default function LivraisonAchat() {
   const [modalOuverte, setModalOuverte] = useState(false);
   const [paiementEnCours, setPaiementEnCours] = useState(false);
@@ -13,6 +14,7 @@ export default function LivraisonAchat() {
     idArticle: article.id_article,
     quantite: article.quantite,
   }));
+  const router = useRouter();
   async function procederPayement() {
     setModalOuverte(true);
     setPaiementEnCours(true);
@@ -31,6 +33,7 @@ export default function LivraisonAchat() {
       setTimeout(resoudre, 1000);
     });
     if (reponse.ok) {
+      router.push("/payementvalid");
       setModalOuverte(false);
       reinitialiserPanier();
     } else {

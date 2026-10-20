@@ -1,0 +1,11 @@
+.container-page{
+  background-color: var(--color-surface);
+  border: 1px solid #e1e5dc;
+  border-radius: 16px;
+  padding: 32px;
+  height: 100%;
+}
+
+.link {
+    color: blue;
+}

@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import pool from "@/lib/db";
 import { getSession } from "@/lib/session";
 import styles from "../historiquecommande.module.css"
+import { usePanier } from "@/context/PanierContext";
 
 export default async function DetailCommande({ params }) {
   const { id } = await params;

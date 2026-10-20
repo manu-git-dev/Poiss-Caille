@@ -27,12 +27,12 @@ export default function MenuEspaceClient({ session }) {
     router.refresh();
   }
   return (
-    <Dropdown show={menuOuvert} onToggle={setMenuOuvert}>
+    <Dropdown show={menuOuvert} onToggle={setMenuOuvert} className="">
       <Dropdown.Toggle variant="" id="dropdown-basic">
         Espace Client
       </Dropdown.Toggle>
 
-      <Dropdown.Menu className={styles["espace-client-menu"]}>
+      <Dropdown.Menu className={styles["espace-client-menu"]} >
         {!estConnecte && (
           <>
             <Link href="/connexion" onClick={() => setMenuOuvert(false)}>
@@ -48,6 +48,7 @@ export default function MenuEspaceClient({ session }) {
             <Link
               href={"/historiquecommandes"}
               onClick={() => setMenuOuvert(false)}
+              className={styles["historique"]}
             >
               Historique des commandes
             </Link>

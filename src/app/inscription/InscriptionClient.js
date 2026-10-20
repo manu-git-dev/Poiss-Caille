@@ -51,9 +51,9 @@ export default function InscriptionClient() {
   return (
     <>
       <section>
-        <h1>Inscription</h1>
+        <h1 className="text-center mb-4">Inscription</h1>
       </section>
-      <Form className="row col-12 d-flex justify-content-center" onSubmit={gererInscription}>
+      <Form className={`row col-12 d-flex justify-content-center ${styles["formulaire"]}`} onSubmit={gererInscription}>
         <div className="col col-6">
           <Form.Group className="mb-3 ">
             <Form.Label>Prénom :</Form.Label>
@@ -112,3 +112,5 @@ export default function InscriptionClient() {
     </>
   );
 }
+
+

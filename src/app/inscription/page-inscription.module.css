@@ -8,3 +8,17 @@
 .bloc-bouton button {
   width: min(100%, 280px);
 }
+
+.formulaire :global(.form-label) {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.formulaire :global(.form-control) {
+  border-color: var(--color-primary);
+}
+
+.formulaire :global(.form-control:focus) {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem rgba(66, 85, 49, 0.2);
+}

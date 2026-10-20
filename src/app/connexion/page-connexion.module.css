@@ -6,11 +6,31 @@
   height: 100%;
 }
 
+.bloc-connexion {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
 
+.bloc-formulaire {
+  flex: 1;
+  align-items: center;
+}
+
+.formulaire :global(.form-label) {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.formulaire :global(.form-control) {
+  border-color: var(--color-primary);
+}
+
+.formulaire :global(.form-control:focus) {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem rgba(66, 85, 49, 0.2);
+}
 
 .lien {
   color: blue;
 }
-
-
-
