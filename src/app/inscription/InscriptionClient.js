@@ -75,7 +75,7 @@ export default function InscriptionClient() {
             <Form.Label>Mot de passe : </Form.Label>
             <Form.Control
               type="password"
-              placeholder="Veuillez saisir votre adresse-mail"
+              placeholder="Veuillez saisir votre mot de passe"
               name="motDePasse"
             />
           </Form.Group>
@@ -83,7 +83,7 @@ export default function InscriptionClient() {
             <Form.Label>Répéter le mot de passe : </Form.Label>
             <Form.Control
               type="password"
-              placeholder="Veuillez saisir votre mot de passe"
+              placeholder="Veuillez répéter votre mot de passe"
               name="repeterMotDePasse"
             />
           </Form.Group>{" "}

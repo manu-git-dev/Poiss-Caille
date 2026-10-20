@@ -1,5 +1,5 @@
 "use client";
-import { Form, FormCheck } from "react-bootstrap";
+import { Form, FormCheck, FormLabel } from "react-bootstrap";
 import styles from "./page-catalogue.module.css";
 import BoutonPrincipal from "@/composants/Boutons/BoutonPrincipal/BoutonPrincipal";
 import { useState } from "react";
@@ -27,17 +27,14 @@ export default function CatalogueClient({ articles, categories }) {
         <h1>Catalogue</h1>
 
         <div className="row g-2 align-items-center justify-content-center">
-          <div className="col-8">
+          <div className="col-6">
+            <FormLabel>Recherche un article</FormLabel>
             <Form.Control
               type="search"
               value={inputRecherche}
               onChange={(event) => setInputRecherche(event.target.value)}
               placeholder="Rechercher un article"
             />
-          </div>
-
-          <div className="col-2 d-grid">
-            <BoutonPrincipal texte="Rechercher" />
           </div>
         </div>
       </section>
