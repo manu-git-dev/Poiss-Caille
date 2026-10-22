@@ -14,6 +14,32 @@ export async function POST(request) {
     }
 
     const mailPropre = mail.trim().toLowerCase();
+    const nomPropre = nom.trim();
+    const prenomPropre = prenom.trim();
+
+    if (!prenomPropre || !nomPropre || !mailPropre || !motDePasse.trim()) {
+      return NextResponse.json(
+        {
+          message: "Les champs ne doivent pas contenir uniquement des espaces.",
+        },
+        { status: 400 },
+      );
+    }
+
+    const formatMailValide = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!formatMailValide.test(mailPropre)) {
+      return NextResponse.json(
+        { message: "L'adresse e-mail n'est pas valide." },
+        { status: 400 },
+      );
+    }
+    if (motDePasse.length < 8) {
+      return NextResponse.json(
+        { message: "Le mot de passe doit contenir au moins 8 caractères." },
+        { status: 400 },
+      );
+    }
 
     const [utilisateursExistants] = await pool.query(
       "SELECT id_utilisateur FROM utilisateurs WHERE mail_utilisateur = ?",
@@ -29,35 +55,15 @@ export async function POST(request) {
 
     const motDePasseHash = await bcrypt.hash(motDePasse, 12);
 
-    const [roles] = await pool.query(
-      "SELECT id_role FROM roles WHERE nom_role = ?",
-      ["client"],
-    );
-
-    const roleClient = roles[0];
-
-    if (!roleClient) {
-      throw new Error("Le rôle client est introuvable.");
-    }
-
-    const [resultat] = await pool.query(
+    await pool.query(
       `INSERT INTO utilisateurs
         (prenom_utilisateur, nom_utilisateur, mail_utilisateur, motdepasse_hash, date_creation_utilisateur, id_role)
        VALUES (?, ?, ?, ?, NOW(), ?)`,
-      [
-        prenom.trim(),
-        nom.trim(),
-        mailPropre,
-        motDePasseHash,
-        roleClient.id_role,
-      ],
+      [prenomPropre, nomPropre, mailPropre, motDePasseHash, 1],
     );
 
     return NextResponse.json(
-      {
-        message: "Compte créé avec succès.",
-        idUtilisateur: resultat.insertId,
-      },
+      { message: "Compte créé avec succès." },
       { status: 201 },
     );
   } catch (erreur) {

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { usePanier } from "@/context/PanierContext";
 
 export default function CardArticle({ article }) {
-  const {ajouterArticle} =  usePanier();
+  const { ajouterArticle } = usePanier();
   return (
     <article className={styles["card-article"]}>
       <Link href={`/catalogue/${article.id_article}`}>
@@ -18,16 +18,20 @@ export default function CardArticle({ article }) {
           height={300}
           className={styles["image-article"]}
         />
+
+        <p className={styles["categorie-article"]}>{article.nom_categorie}</p>
+        <h3 className={styles["nom-article"]}>{article.nom_article}</h3>
+        <p className={styles["avis-article"]}>Aucun Avis</p>
+        <div className={styles["bloc-prix"]}>
+          <span className={styles["prix-article-apres-reduction"]}>
+            {Number(article.prix_article).toFixed(2)} €
+          </span>
+        </div>
       </Link>
-      <p className={styles["categorie-article"]}>{article.nom_categorie}</p>
-      <h3 className={styles["nom-article"]}>{article.nom_article}</h3>
-      <p className={styles["avis-article"]}>Aucun Avis</p>
-      <div className={styles["bloc-prix"]}>
-        <span className={styles["prix-article-apres-reduction"]}>
-          {Number(article.prix_article).toFixed(2)} €
-        </span>
-      </div>
-      <BoutonPrincipal texte="Ajouter au panier" onClick={() => ajouterArticle(article)}  />
+      <BoutonPrincipal
+        texte="Ajouter au panier"
+        onClick={() => ajouterArticle(article)}
+      />
     </article>
   );
 }

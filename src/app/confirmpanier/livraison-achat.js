@@ -2,45 +2,65 @@
 
 import BoutonPrincipal from "@/composants/Boutons/BoutonPrincipal/BoutonPrincipal";
 import { usePanier } from "@/context/PanierContext";
-import { Form, Modal, ModalBody, Spinner } from "react-bootstrap";
+import { Form, Modal, ModalBody, Spinner, Toast, ToastContainer } from "react-bootstrap";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+
 export default function LivraisonAchat() {
   const [modalOuverte, setModalOuverte] = useState(false);
   const [paiementEnCours, setPaiementEnCours] = useState(false);
   const [totalPaye, setTotalPaye] = useState(null);
+  const [messageErreur, setMessageErreur] = useState("");
   const { prixTotalPanier, panier, reinitialiserPanier } = usePanier();
+  const router = useRouter();
+
   const idArticleQuantite = panier.map((article) => ({
     idArticle: article.id_article,
     quantite: article.quantite,
   }));
-  const router = useRouter();
+
   async function procederPayement() {
+    setMessageErreur("");
     setModalOuverte(true);
     setPaiementEnCours(true);
-    const reponse = await fetch("/api/commandes", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ idArticleQuantite }),
-    });
-    const resultat = await reponse.json();
-    setTotalPaye(resultat.total);
-    await new Promise((resoudre) => {
-      setTimeout(resoudre, 2000);
-    });
-    setPaiementEnCours(false);
-    await new Promise((resoudre) => {
-      setTimeout(resoudre, 1000);
-    });
-    if (reponse.ok) {
-      router.push("/payementvalid");
+
+    try {
+      const reponse = await fetch("/api/commandes", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ idArticleQuantite }),
+      });
+      const resultat = await reponse.json();
+
+      if (!reponse.ok) {
+        setModalOuverte(false);
+        setPaiementEnCours(false);
+        setMessageErreur(resultat.message);
+        return;
+      }
+
+      setTotalPaye(resultat.total);
+
+      await new Promise((resoudre) => {
+        setTimeout(resoudre, 2000);
+      });
+      setPaiementEnCours(false);
+
+      await new Promise((resoudre) => {
+        setTimeout(resoudre, 1000);
+      });
+
       setModalOuverte(false);
       reinitialiserPanier();
-    } else {
+      router.push("/payementvalid");
+    } catch (erreur) {
+      console.error("Erreur lors du paiement :", erreur);
       setModalOuverte(false);
-      console.log(resultat.message);
+      setPaiementEnCours(false);
+      setMessageErreur("Une erreur est survenue lors du paiement.");
     }
   }
+
   return (
     <>
       <Form className="row col-12">
@@ -77,12 +97,28 @@ export default function LivraisonAchat() {
           />
         </Form.Group>{" "}
       </Form>
-      <div className={`col-12 d-flex justify-content-center`}>
+      <div className="col-12 d-flex justify-content-center">
         <BoutonPrincipal
           texte={`Proceder au payement - ${prixTotalPanier.toFixed(2)} €`}
           onClick={procederPayement}
         />
       </div>
+
+      <ToastContainer position="bottom-end" className="p-3">
+        <Toast
+          bg="danger"
+          show={Boolean(messageErreur)}
+          onClose={() => setMessageErreur("")}
+          delay={5000}
+          autohide
+        >
+          <Toast.Header>
+            <strong className="me-auto">Erreur</strong>
+          </Toast.Header>
+          <Toast.Body className="text-white">{messageErreur}</Toast.Body>
+        </Toast>
+      </ToastContainer>
+
       <Modal show={modalOuverte} centered>
         <Modal.Header>
           <Modal.Title>

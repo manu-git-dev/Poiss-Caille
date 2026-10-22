@@ -2,6 +2,7 @@ import { Container } from "react-bootstrap";
 import styles from "./catalogue-id.module.css";
 import pool from "@/lib/db";
 import InfoArticle from "./InfoArticle";
+import { notFound } from "next/navigation";
 
 export default async function infosArticle({ params }) {
   const { id } = await params;
@@ -14,6 +15,10 @@ export default async function infosArticle({ params }) {
    WHERE articles.id_article = ?`,
     [id],
   );
+
+  if (articles.length === 0) {
+    notFound()
+  }
 
   const article = articles[0];
 

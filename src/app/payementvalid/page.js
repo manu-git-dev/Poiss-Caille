@@ -2,6 +2,8 @@ import { getSession } from "@/lib/session";
 import Link from "next/link";
 import { Container } from "react-bootstrap";
 import styles from "./payementvalid.module.css";
+import { redirect } from "next/navigation";
+
 export default async function PayementValid() {
   const session = await getSession();
 
@@ -15,7 +17,7 @@ export default async function PayementValid() {
         <p>
           Vous pouvez retrouver votre commande dans l'onglet espace client,
           historique des commmandes, ou en{" "}
-          <Link href={"/historiquecommandes"}>cliquant-içi.</Link>
+          <Link href={"/historiquecommandes"}>cliquant içi.</Link>
         </p>
       </section>
     </Container>

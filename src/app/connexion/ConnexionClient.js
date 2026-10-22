@@ -1,6 +1,6 @@
 "use client";
 import BoutonPrincipal from "@/composants/Boutons/BoutonPrincipal/BoutonPrincipal";
-import { Form } from "react-bootstrap";
+import { Form, Toast, ToastContainer } from "react-bootstrap";
 import styles from "./page-connexion.module.css";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -9,14 +9,23 @@ import { useState } from "react";
 export default function ConnexionClient() {
   const router = useRouter();
   const [messageErreur, setMessageErreur] = useState("");
-  const [enCours, setEnCours] = useState(false);
+  const [enCours, setEnCours] = useState("normal");
   async function gererConnexion(event) {
     event.preventDefault();
 
     setMessageErreur("");
-    setEnCours(true);
+    setEnCours("traitement");
 
     const formData = new FormData(event.currentTarget);
+
+    const mail = formData.get("mail");
+    const motDePasse = formData.get("motDePasse");
+
+    if (!mail || !motDePasse) {
+      setMessageErreur("Tous les champs sont obligatoires.");
+      setEnCours("normal");
+      return;
+    }
 
     const reponse = await fetch("/api/auth/connexion", {
       method: "POST",
@@ -30,7 +39,7 @@ export default function ConnexionClient() {
     });
     const donnees = await reponse.json();
 
-    setEnCours(false);
+    setEnCours("normal");
 
     if (!reponse.ok) {
       setMessageErreur(donnees.message);
@@ -42,17 +51,22 @@ export default function ConnexionClient() {
   return (
     <>
       <div className={styles["bloc-connexion"]}>
-        <section>
+        <div
+          className={`${styles["bloc-formulaire"]} col-12 d-flex flex-column justify-content-center`}
+        >
           <h1 className="text-center mb-4">Connexion</h1>
-        </section>
-        <div className={`${styles["bloc-formulaire"]} col-12 d-flex justify-content-center`}>
-          <Form className={`${styles["formulaire"]} col col-6`} onSubmit={gererConnexion}>
+
+          <Form
+            className={`${styles["formulaire"]} col col-6`}
+            onSubmit={gererConnexion}
+          >
             <Form.Group className="mb-3 ">
               <Form.Label>Adresse-mail :</Form.Label>
               <Form.Control
                 type="email"
                 placeholder="Veuillez saisir votre adresse-mail"
                 name="mail"
+                required
               />
             </Form.Group>
             <Form.Group className="mb-3 ">
@@ -61,6 +75,7 @@ export default function ConnexionClient() {
                 type="password"
                 placeholder="Veuillez saisir votre mot de passe"
                 name="motDePasse"
+                required
               />
             </Form.Group>{" "}
             <div>
@@ -72,9 +87,27 @@ export default function ConnexionClient() {
               </div>
               <div className="d-flex justify-content-center mt-4">
                 <BoutonPrincipal
-                  texte={enCours ? "Connexion..." : "Connexion"}
+                  texte={enCours !== "normal" ? "Connexion..." : "Connexion"}
                   type="submit"
+                  etat={enCours}
                 />
+                <ToastContainer position="" className="">
+                  <Toast
+                    bg="danger"
+                    show={Boolean(messageErreur)}
+                    onClose={() => setMessageErreur("")}
+                    delay={5000}
+                    autohide
+                  >
+                    <Toast.Header>
+                      <strong className="me-auto">Erreur</strong>
+                    </Toast.Header>
+
+                    <Toast.Body className="text-white">
+                      {messageErreur}
+                    </Toast.Body>
+                  </Toast>
+                </ToastContainer>
               </div>
             </div>
           </Form>
@@ -83,5 +116,4 @@ export default function ConnexionClient() {
     </>
   );
 }
-
 

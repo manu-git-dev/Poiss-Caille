@@ -12,20 +12,14 @@
   --color-disabled-text: #4b5563;
   --color-text: #111827;
   --color-text-secondary: #374151;
-  --color-border: #7a8375;
-  --color-error: #b42318;
-  --color-success: #25643b;
   --color-page-bg: #f6f7f3;
   --color-header-footer-bg: #eef1e9;
 
   /* Tailles de texte */
   --font-size-h1: 40px;
-  --font-size-h1-mobile: 30px;
   --font-size-h2: 28px;
-  --font-size-h2-mobile: 24px;
   --font-size-h3: 20px;
   --font-size-body: 16px;
-  --font-size-secondary: 14px;
   --font-size-button: 16px;
   --font-size-price: 20px;
 
@@ -36,12 +30,9 @@
 
   /* Interlignes */
   --line-height-h1: 48px;
-  --line-height-h1-mobile: 38px;
   --line-height-h2: 36px;
-  --line-height-h2-mobile: 32px;
   --line-height-h3: 28px;
   --line-height-body: 24px;
-  --line-height-secondary: 20px;
   --line-height-button: 24px;
   --line-height-price: 28px;
 }
@@ -91,3 +82,4 @@ a {
   text-decoration: none;
   color: var(--color-text);
 }
+

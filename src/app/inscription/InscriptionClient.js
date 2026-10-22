@@ -8,21 +8,19 @@ import { useRouter } from "next/navigation";
 export default function InscriptionClient() {
   const router = useRouter();
   const [messageErreur, setMessageErreur] = useState("");
-  const [enCours, setEnCours] = useState(false);
-  const [inscriptionValide, setInscriptionValide] = useState(false);
-
+  const [enCours, setEnCours] = useState("normal");
   async function gererInscription(event) {
     event.preventDefault();
 
     setMessageErreur("");
-    setEnCours(true);
+    setEnCours("traitement");
 
     const formData = new FormData(event.currentTarget);
     const motDePasse = formData.get("motDePasse");
     const repeterMotDePasse = formData.get("repeterMotDePasse");
     if (repeterMotDePasse !== motDePasse) {
       setMessageErreur("Les mots de passe ne correspondent pas.");
-      setEnCours(false);
+      setEnCours("normal");
       return;
     }
     const reponse = await fetch("/api/auth/inscription", {
@@ -39,13 +37,12 @@ export default function InscriptionClient() {
     });
     const donnees = await reponse.json();
 
-    setEnCours(false);
+    setEnCours("normal");
 
     if (!reponse.ok) {
       setMessageErreur(donnees.message);
       return;
     }
-
     router.push("/inscriptionvalide");
   }
   return (
@@ -53,15 +50,23 @@ export default function InscriptionClient() {
       <section>
         <h1 className="text-center mb-4">Inscription</h1>
       </section>
-      <Form className={`row col-12 d-flex justify-content-center ${styles["formulaire"]}`} onSubmit={gererInscription}>
+      <Form
+        className={`row col-12 d-flex justify-content-center ${styles["formulaire"]}`}
+        onSubmit={gererInscription}
+      >
         <div className="col col-6">
           <Form.Group className="mb-3 ">
             <Form.Label>Prénom :</Form.Label>
-            <Form.Control type="name" placeholder="John" name="prenom" />
+            <Form.Control
+              type="text"
+              placeholder="John"
+              name="prenom"
+              required
+            />
           </Form.Group>
           <Form.Group className="mb-3 ">
             <Form.Label>Nom :</Form.Label>
-            <Form.Control type="name" placeholder="Doe" name="nom" />
+            <Form.Control type="text" placeholder="Doe" name="nom" required />
           </Form.Group>{" "}
           <Form.Group className="mb-3 ">
             <Form.Label>Adresse mail :</Form.Label>
@@ -69,6 +74,7 @@ export default function InscriptionClient() {
               type="email"
               placeholder="Veuillez saisir votre adresse-mail"
               name="mail"
+              required
             />
           </Form.Group>
           <Form.Group className="mb-3 ">
@@ -77,6 +83,8 @@ export default function InscriptionClient() {
               type="password"
               placeholder="Veuillez saisir votre mot de passe"
               name="motDePasse"
+              minLength={8}
+              required
             />
           </Form.Group>
           <Form.Group className="mb-3 ">
@@ -85,13 +93,19 @@ export default function InscriptionClient() {
               type="password"
               placeholder="Veuillez répéter votre mot de passe"
               name="repeterMotDePasse"
+              minLength={8}
+              required
             />
           </Form.Group>{" "}
         </div>
         <div
           className={`col-12 d-flex justify-content-center mt-4 ${styles["bloc-bouton"]}`}
         >
-          <BoutonPrincipal texte="S'inscrire" type="submit" />
+          <BoutonPrincipal
+            texte={enCours !== "normal" ? "Inscription en cours..." : "S'inscrire"}
+            type="submit"
+            etat={enCours}
+          />
           <ToastContainer position="" className="">
             <Toast
               bg="danger"
@@ -112,5 +126,3 @@ export default function InscriptionClient() {
     </>
   );
 }
-
-
