@@ -12,16 +12,16 @@ export default function PageConfirmPanier() {
     <>
       {" "}
       <div className={styles["bouton-retour"]}>
-        <Link href={"/catalogue"}>
+        <Link href={"/catalogue"} className="">
           <BoutonSecondaire texte="Poursuivre mes achats" />
         </Link>
       </div>
-      <h2>Récupilatif de votre commande : </h2>
+      <h2 className="mb-4">Récupilatif de votre commande : </h2>
       {panier.length === 0 ? (
         <span>Votre panier est vide...</span>
       ) : (
         <>
-          <div>
+          <div className="mb-4">
             <InfosCommande />
           </div>
           <div>

@@ -17,7 +17,7 @@ export default async function PayementValid() {
         <p>
           Vous pouvez retrouver votre commande dans l'onglet espace client,
           historique des commmandes, ou en{" "}
-          <Link href={"/historiquecommandes"}>cliquant içi.</Link>
+          <Link href={"/historiquecommandes"}><span className={styles["link"]}>cliquant ici.</span></Link>
         </p>
       </section>
     </Container>

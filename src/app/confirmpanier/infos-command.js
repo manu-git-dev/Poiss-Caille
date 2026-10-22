@@ -4,11 +4,11 @@ import styles from "./confirm-panier.module.css";
 import { Table } from "react-bootstrap";
 import { usePanier } from "@/context/PanierContext";
 
-export default function InfosCommande({ articlePanier }) {
-  const { panier,prixTotalPanier } = usePanier();
+export default function InfosCommande() {
+  const { panier, prixTotalPanier } = usePanier();
   return (
     <>
-      <Table>
+      <Table responsive className="justify-content-center align-items-center">
         <thead>
           <tr>
             <th>Image de l'article</th>
@@ -32,7 +32,7 @@ export default function InfosCommande({ articlePanier }) {
                 {articlePanier.nom_article}
               </td>
               <td className={styles["prix-article"]}>
-                {articlePanier.prix_article}
+                {articlePanier.prix_article} €
               </td>
               <td className={styles["quantite-article"]}>
                 {articlePanier.quantite}
@@ -41,10 +41,11 @@ export default function InfosCommande({ articlePanier }) {
           ))}
         </tbody>
       </Table>
-          <div>
-          <span>Prix total - {prixTotalPanier.toFixed(2)} €</span>
-          </div>
-     
+      <div className="mt-4">
+        <span className={styles["prix-total"]}>
+          Prix total - {prixTotalPanier.toFixed(2)} €
+        </span>
+      </div>
     </>
   );
 }

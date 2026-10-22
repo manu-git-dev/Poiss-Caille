@@ -63,6 +63,7 @@ export default function LivraisonAchat() {
 
   return (
     <>
+    <h3>Informations concernant la livraison</h3>
       <Form className="row col-12">
         <Form.Group className="mb-3 ">
           <Form.Label>Prénom :</Form.Label>

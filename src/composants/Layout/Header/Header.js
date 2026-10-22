@@ -6,22 +6,22 @@ import Link from "next/link";
 import { getSession } from "@/lib/session";
 import BoutonPanier from "@/composants/Panier/BoutonPanier";
 
-
 export default async function Header() {
   const session = await getSession();
   return (
     <>
       <header className={styles["header"]}>
         <Container className={styles["container-header"]}>
-          <Link href="/"><Logo /></Link>
+          <Link href="/">
+            <Logo />
+          </Link>
           <nav className={styles["nav-header"]}>
             <Link href="/">Accueil</Link>
             <Link href="/catalogue">Catalogue</Link>
-            <Link href="">A propos</Link>
           </nav>
           <div className={styles["bloc-espace-client-panier"]}>
-            <MenuEspaceClient session = {session}/>
-            <BoutonPanier session = {session} />
+            <MenuEspaceClient session={session} />
+            <BoutonPanier session={session} />
           </div>
         </Container>
       </header>

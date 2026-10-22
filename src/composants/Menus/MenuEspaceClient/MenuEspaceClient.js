@@ -61,9 +61,10 @@ export default function MenuEspaceClient({ session }) {
               <Link
                 href="/historiquecommandes"
                 onClick={() => setMenuOuvert(false)}
-                className={styles["historique"]}
               >
-                Historique des commandes
+                <span className={styles["historique"]}>
+                  Historique des commandes
+                </span>
               </Link>
               <BoutonPrincipal texte="Déconnexion" onClick={gererDeconnexion} />
             </>
