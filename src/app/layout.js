@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import Header from "@/composants/Layout/Header/Header";
 import Footer from "@/composants/Layout/Footer/Footer";
 import PanierProvider from "@/context/PanierContext";
+import NavigationMobile from "@/composants/Layout/NavigationMobile/NavigationMobile";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,6 +23,7 @@ export default function RootLayout({ children }) {
         <PanierProvider>
           <Header />
           <main>{children}</main>
+          <NavigationMobile />
         </PanierProvider>
         <Footer />
       </body>

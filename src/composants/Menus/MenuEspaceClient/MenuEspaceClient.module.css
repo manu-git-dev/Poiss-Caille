@@ -14,4 +14,25 @@
   margin-top: 10px;
 }
 
+.menu-mobile-compte {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.menu-mobile-compte a,
+.menu-mobile-compte button {
+  width: 100%;
+}
+
+.menu-mobile-compte button {
+  justify-content: center;
+}
+
+.historique {
+  display: block;
+  padding: 12px 0;
+  font-weight: var(--font-weight-semibold);
+}
+
 

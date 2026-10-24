@@ -4,33 +4,41 @@ import styles from "./LignesPrixPanier.module.css";
 import BoutonPrincipal from "../Boutons/BoutonPrincipal/BoutonPrincipal";
 import { usePanier } from "@/context/PanierContext";
 
-export default function LignesPrixPanier({ session, setMenuOuvert }) {
+export default function LignesPrixPanier({
+  session,
+  setMenuOuvert,
+  pleineLargeur = false,
+}) {
   const estConnecte = Boolean(session);
   const { panier, prixTotalPanier } = usePanier();
 
+  function fermerMenuPanier() {
+    setMenuOuvert?.(false);
+  }
+
   return (
     <>
-      <div className={styles["bloc-frais-livraison"]}>
+      <div
+        className={`${styles["bloc-frais-livraison"]} ${
+          pleineLargeur ? styles["pleine-largeur"] : ""
+        }`}
+      >
         <div>
           {panier.length === 0 ? (
             <span>Votre panier est vide.</span>
           ) : (
             <div className={styles["div-btn"]}>
               {!estConnecte ? (
-                <Link href={"/connexion"}>
+                <Link href={"/connexion"} onClick={fermerMenuPanier}>
                   <BoutonPrincipal
                     texte={`Valider le panier - ${prixTotalPanier.toFixed(2)} €`}
-                    onClick={() => setMenuOuvert(false)}
                   />
                 </Link>
               ) : (
-                <Link href={"/confirmpanier"}>
-                  <div className="row col-12">
-                    <BoutonPrincipal
-                      texte={`Valider le panier - ${prixTotalPanier.toFixed(2)} €`} 
-                      onClick={() => setMenuOuvert(false)}
-                    />
-                  </div>
+                <Link href={"/confirmpanier"} onClick={fermerMenuPanier}>
+                  <BoutonPrincipal
+                    texte={`Valider le panier - ${prixTotalPanier.toFixed(2)} €`}
+                  />
                 </Link>
               )}
             </div>

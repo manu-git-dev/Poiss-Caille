@@ -1,7 +1,6 @@
 "use client";
 import { Form, FormCheck, FormLabel } from "react-bootstrap";
 import styles from "./page-catalogue.module.css";
-import BoutonPrincipal from "@/composants/Boutons/BoutonPrincipal/BoutonPrincipal";
 import { useState } from "react";
 import CardArticle from "@/composants/Cards/CardArticle/CardArticle";
 
@@ -26,8 +25,8 @@ export default function CatalogueClient({ articles, categories }) {
       <section className="">
         <h1>Catalogue</h1>
 
-        <div className="row g-2 align-items-center justify-content-center">
-          <div className="col-6">
+        <div className="row g-3 align-items-end justify-content-center">
+          <div className="col-12 col-md-8 col-lg-6">
             <FormLabel>Recherche un article</FormLabel>
             <Form.Control
               type="search"
@@ -36,10 +35,31 @@ export default function CatalogueClient({ articles, categories }) {
               placeholder="Rechercher un article"
             />
           </div>
+
+          <div className="col-12 d-lg-none">
+            <FormLabel>Catégorie</FormLabel>
+            <Form.Select
+              value={filtreCategorie[0] ?? ""}
+              onChange={(event) => {
+                const idCategorie = Number(event.target.value);
+                setFiltreCategorie(idCategorie ? [idCategorie] : []);
+              }}
+            >
+              <option value="">Toutes les catégories</option>
+              {categories.map((categorie) => (
+                <option
+                  key={categorie.id_categorie}
+                  value={categorie.id_categorie}
+                >
+                  {categorie.nom_categorie}
+                </option>
+              ))}
+            </Form.Select>
+          </div>
         </div>
       </section>
       <div className="row g-4 mt-2">
-        <aside className="col-12 col-lg-3">
+        <aside className="col-lg-3 d-none d-lg-block">
           <div className={styles["filtre-categorie"]}>
             <p className="">Filtrer par catégories :</p>
             {categories.map((categorie) => (
@@ -48,6 +68,7 @@ export default function CatalogueClient({ articles, categories }) {
                 label={categorie.nom_categorie}
                 className="mb-2"
                 value={categorie.id_categorie}
+                checked={filtreCategorie.includes(categorie.id_categorie)}
                 onChange={(event) => {
                   const idCategorie = Number(event.target.value);
 

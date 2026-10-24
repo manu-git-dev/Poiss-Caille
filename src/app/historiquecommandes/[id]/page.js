@@ -54,7 +54,7 @@ export default async function DetailCommande({ params }) {
   };
 
   return (
-    <Container className={`${styles["bloc-container"]} py-5`}>
+    <Container className={styles["bloc-container"]}>
       <h1>Commande #{commande.id_commande}</h1>
 
       <p>
@@ -65,7 +65,7 @@ export default async function DetailCommande({ params }) {
 
       <h2 className="mt-4">Articles commandés</h2>
 
-      <Table responsive>
+      <Table className={styles["table-detail-commande"]}>
         <thead>
           <tr>
             <th>Article</th>

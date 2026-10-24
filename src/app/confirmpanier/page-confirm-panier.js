@@ -16,11 +16,11 @@ export default function PageConfirmPanier() {
           <BoutonSecondaire texte="Poursuivre mes achats" />
         </Link>
       </div>
-      <h2 className="mb-4">Récupilatif de votre commande : </h2>
       {panier.length === 0 ? (
-        <span>Votre panier est vide...</span>
+        <span>Votre panier est vide.</span>
       ) : (
         <>
+          <h2 className="mb-4">Récupilatif de votre commande : </h2>
           <div className="mb-4">
             <InfosCommande />
           </div>

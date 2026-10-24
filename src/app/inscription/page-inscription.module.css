@@ -5,8 +5,25 @@
   padding: 32px;
 }
 
+.entete-formulaire {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.formulaire {
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+
 .bloc-bouton button {
   width: min(100%, 280px);
+}
+
+.bloc-bouton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 24px;
 }
 
 .formulaire :global(.form-label) {
@@ -16,9 +33,40 @@
 
 .formulaire :global(.form-control) {
   border-color: var(--color-primary);
+  min-height: 48px;
 }
 
 .formulaire :global(.form-control:focus) {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 0.2rem rgba(66, 85, 49, 0.2);
+}
+
+.message-erreur {
+  position: static;
+  width: 100%;
+  margin-top: 16px;
+}
+
+@media (max-width: 767.98px) {
+  .bloc-container {
+    padding: 20px 16px;
+  }
+
+  .entete-formulaire {
+    margin-bottom: 24px;
+  }
+
+  .entete-formulaire h1 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .bloc-bouton {
+    margin-top: 20px;
+    align-items: stretch;
+  }
+
+  .bloc-bouton button {
+    width: 100%;
+  }
 }

@@ -14,7 +14,19 @@
 
 .bloc-formulaire {
   flex: 1;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.titre-formulaire {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.formulaire {
+  width: min(100%, 520px);
+  margin: 0 auto;
 }
 
 .formulaire :global(.form-label) {
@@ -24,6 +36,7 @@
 
 .formulaire :global(.form-control) {
   border-color: var(--color-primary);
+  min-height: 48px;
 }
 
 .formulaire :global(.form-control:focus) {
@@ -32,5 +45,55 @@
 }
 
 .lien {
-  color: blue;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+}
+
+.actions-formulaire {
+  margin-top: 24px;
+}
+
+.texte-inscription {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.bloc-bouton {
+  display: flex;
+  justify-content: center;
+}
+
+.bloc-bouton button {
+  width: min(100%, 280px);
+}
+
+.message-erreur {
+  position: static;
+  width: 100%;
+  margin-top: 16px;
+}
+
+@media (max-width: 767.98px) {
+  .bloc-container {
+    padding: 20px 16px;
+  }
+
+  .bloc-formulaire {
+    justify-content: flex-start;
+  }
+
+  .titre-formulaire {
+    margin-bottom: 24px;
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .actions-formulaire {
+    margin-top: 20px;
+  }
+
+  .bloc-bouton button {
+    width: 100%;
+  }
 }

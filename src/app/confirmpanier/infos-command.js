@@ -8,12 +8,12 @@ export default function InfosCommande() {
   const { panier, prixTotalPanier } = usePanier();
   return (
     <>
-      <Table responsive className="justify-content-center align-items-center">
+      <Table className={styles["table-recapitulatif"]}>
         <thead>
           <tr>
-            <th>Image de l'article</th>
-            <th>Nom de l'article</th>
-            <th>Prix de l'article</th>
+            <th>Image de l&apos;article</th>
+            <th>Nom de l&apos;article</th>
+            <th>Prix de l&apos;article</th>
             <th>Quantité</th>
           </tr>
         </thead>

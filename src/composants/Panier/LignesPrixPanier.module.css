@@ -20,3 +20,9 @@
   width: 100%;
   margin-top: 6px;
 }
+
+.pleine-largeur .div-btn,
+.pleine-largeur .div-btn a,
+.pleine-largeur .div-btn button {
+  width: 100%;
+}

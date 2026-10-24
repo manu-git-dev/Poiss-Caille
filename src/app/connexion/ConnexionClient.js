@@ -51,15 +51,10 @@ export default function ConnexionClient() {
   return (
     <>
       <div className={styles["bloc-connexion"]}>
-        <div
-          className={`${styles["bloc-formulaire"]} col-12 d-flex flex-column justify-content-center`}
-        >
-          <h1 className="text-center mb-4">Connexion</h1>
+        <div className={styles["bloc-formulaire"]}>
+          <h1 className={styles["titre-formulaire"]}>Connexion</h1>
 
-          <Form
-            className={`${styles["formulaire"]} col col-6`}
-            onSubmit={gererConnexion}
-          >
+          <Form className={styles["formulaire"]} onSubmit={gererConnexion}>
             <Form.Group className="mb-3 ">
               <Form.Label>Adresse-mail :</Form.Label>
               <Form.Control
@@ -78,37 +73,35 @@ export default function ConnexionClient() {
                 required
               />
             </Form.Group>{" "}
-            <div>
-              <div>
+            <div className={styles["actions-formulaire"]}>
+              <p className={styles["texte-inscription"]}>
                 <span>Pas de compte chez nous ? </span>
                 <Link href={"/inscription"} className={styles["lien"]}>
                   Cliquez-ici
                 </Link>
-              </div>
-              <div className="d-flex justify-content-center mt-4">
+              </p>
+              <div className={styles["bloc-bouton"]}>
                 <BoutonPrincipal
                   texte={enCours !== "normal" ? "Connexion..." : "Connexion"}
                   type="submit"
                   etat={enCours}
                 />
-                <ToastContainer position="" className="">
-                  <Toast
-                    bg="danger"
-                    show={Boolean(messageErreur)}
-                    onClose={() => setMessageErreur("")}
-                    delay={5000}
-                    autohide
-                  >
-                    <Toast.Header>
-                      <strong className="me-auto">Erreur</strong>
-                    </Toast.Header>
-
-                    <Toast.Body className="text-white">
-                      {messageErreur}
-                    </Toast.Body>
-                  </Toast>
-                </ToastContainer>
               </div>
+              <ToastContainer className={styles["message-erreur"]}>
+                <Toast
+                  bg="danger"
+                  show={Boolean(messageErreur)}
+                  onClose={() => setMessageErreur("")}
+                  delay={5000}
+                  autohide
+                >
+                  <Toast.Header>
+                    <strong className="me-auto">Erreur</strong>
+                  </Toast.Header>
+
+                  <Toast.Body className="text-white">{messageErreur}</Toast.Body>
+                </Toast>
+              </ToastContainer>
             </div>
           </Form>
         </div>

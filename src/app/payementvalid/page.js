@@ -12,12 +12,17 @@ export default async function PayementValid() {
   }
   return (
     <Container className={styles["container-page"]}>
-      <section className="d-flex flex-column align-items-center justify-content-center">
-        <h1>Merci pour votre achat.</h1>
-        <p>
-          Vous pouvez retrouver votre commande dans l'onglet espace client,
-          historique des commmandes, ou en{" "}
-          <Link href={"/historiquecommandes"}><span className={styles["link"]}>cliquant ici.</span></Link>
+      <section className={styles["section-confirmation"]}>
+        <span className={styles["icone-succes"]} aria-hidden="true">
+          ✓
+        </span>
+        <h1>Merci pour votre achat !</h1>
+        <p className={styles["texte-confirmation"]}>
+          Vous pouvez retrouver votre commande dans l&apos;espace client, rubrique
+          historique des commandes, ou en{" "}
+          <Link href={"/historiquecommandes"} className={styles["link"]}>
+            cliquant ici.
+          </Link>
         </p>
       </section>
     </Container>

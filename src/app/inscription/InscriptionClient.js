@@ -47,14 +47,14 @@ export default function InscriptionClient() {
   }
   return (
     <>
-      <section>
-        <h1 className="text-center mb-4">Inscription</h1>
+      <section className={styles["entete-formulaire"]}>
+        <h1>Inscription</h1>
       </section>
       <Form
-        className={`row col-12 d-flex justify-content-center ${styles["formulaire"]}`}
+        className={styles["formulaire"]}
         onSubmit={gererInscription}
       >
-        <div className="col col-6">
+        <div className={styles["champs-formulaire"]}>
           <Form.Group className="mb-3 ">
             <Form.Label>Prénom :</Form.Label>
             <Form.Control
@@ -98,15 +98,13 @@ export default function InscriptionClient() {
             />
           </Form.Group>{" "}
         </div>
-        <div
-          className={`col-12 d-flex justify-content-center mt-4 ${styles["bloc-bouton"]}`}
-        >
+        <div className={styles["bloc-bouton"]}>
           <BoutonPrincipal
             texte={enCours !== "normal" ? "Inscription en cours..." : "S'inscrire"}
             type="submit"
             etat={enCours}
           />
-          <ToastContainer position="" className="">
+          <ToastContainer className={styles["message-erreur"]}>
             <Toast
               bg="danger"
               show={Boolean(messageErreur)}

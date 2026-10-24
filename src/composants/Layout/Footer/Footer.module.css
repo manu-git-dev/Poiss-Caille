@@ -13,3 +13,35 @@
   align-items: center;
   gap: 10px;
 }
+
+@media (max-width: 991.98px) {
+  .footer {
+    height: 36px;
+    margin-bottom: calc(72px + env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+
+  .container-footer {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .container-footer img {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .container-footer span {
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

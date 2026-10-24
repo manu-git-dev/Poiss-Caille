@@ -14,3 +14,92 @@
 .prix-total {
   font-size: 24px;
 }
+
+@media (max-width: 991.98px) {
+  .container-page {
+    min-height: auto;
+    padding: 16px;
+  }
+
+  .container-page h2 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .table-recapitulatif {
+    display: block;
+    margin-bottom: 0;
+  }
+
+  .table-recapitulatif thead {
+    display: none;
+  }
+
+  .table-recapitulatif tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table-recapitulatif tr {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "image nom quantite"
+      "image prix quantite";
+    align-items: center;
+    gap: 4px 12px;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+  }
+
+  .table-recapitulatif td {
+    display: block;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .table-recapitulatif td:nth-child(1) {
+    grid-area: image;
+  }
+
+  .table-recapitulatif td:nth-child(1) img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+
+  .nom-article {
+    grid-area: nom;
+    overflow: hidden;
+    font-weight: var(--font-weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .prix-article {
+    grid-area: prix;
+    color: var(--color-text-secondary);
+  }
+
+  .quantite-article {
+    grid-area: quantite;
+    padding-left: 8px !important;
+    border-left: 1px solid var(--color-border) !important;
+    text-align: center;
+  }
+
+  .quantite-article::before {
+    display: block;
+    content: "Qté";
+    color: var(--color-text-secondary);
+    font-size: 12px;
+  }
+
+  .prix-total {
+    display: block;
+    font-size: 20px;
+    text-align: right;
+  }
+}

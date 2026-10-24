@@ -5,3 +5,160 @@
   padding: 32px;
   height: auto;
 }
+
+.titre-historique {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 991.98px) {
+  .bloc-container {
+    padding: 16px;
+  }
+
+  .bloc-container h1 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .bloc-container h2 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .titre-historique {
+    margin-bottom: 16px;
+  }
+
+  .table-commandes,
+  .table-detail-commande {
+    display: block;
+    margin-bottom: 0;
+  }
+
+  .table-commandes thead,
+  .table-detail-commande thead {
+    display: none;
+  }
+
+  .table-commandes tbody,
+  .table-detail-commande tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table-commandes tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "commande consulter"
+      "date statut"
+      "total total";
+    align-items: center;
+    gap: 6px 12px;
+    padding: 12px 0;
+  }
+
+  .table-commandes tbody {
+    gap: 0;
+  }
+
+  .table-commandes tr:last-child {
+    border-bottom: 0;
+  }
+
+  .table-commandes tr:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background-color: #cfd6c5;
+  }
+
+  .table-commandes td,
+  .table-detail-commande td {
+    display: block;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .table-commandes td:nth-child(1) {
+    grid-area: commande;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .table-commandes td:nth-child(2) {
+    grid-area: date;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+  }
+
+  .table-commandes td:nth-child(3) {
+    grid-area: statut;
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: var(--font-weight-semibold);
+    text-align: right;
+  }
+
+  .table-commandes td:nth-child(4) {
+    grid-area: total;
+    padding-top: 8px !important;
+    border-top: 1px solid var(--color-border) !important;
+    font-size: 18px;
+    font-weight: var(--font-weight-bold);
+  }
+
+  .table-commandes td:nth-child(5) {
+    grid-area: consulter;
+  }
+
+  .table-commandes td:nth-child(5) a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-page-bg);
+  }
+
+  .table-detail-commande tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "article article"
+      "prix quantite"
+      "sous-total sous-total";
+    gap: 6px 12px;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+  }
+
+  .table-detail-commande td:nth-child(1) {
+    grid-area: article;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .table-detail-commande td:nth-child(2) {
+    grid-area: prix;
+    color: var(--color-text-secondary);
+  }
+
+  .table-detail-commande td:nth-child(3) {
+    grid-area: quantite;
+    text-align: right;
+  }
+
+  .table-detail-commande td:nth-child(4) {
+    grid-area: sous-total;
+    padding-top: 8px !important;
+    border-top: 1px solid var(--color-border) !important;
+    font-weight: var(--font-weight-bold);
+    text-align: right;
+  }
+}

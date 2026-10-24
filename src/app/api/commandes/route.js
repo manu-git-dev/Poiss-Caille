@@ -20,6 +20,22 @@ export async function POST(request) {
       { status: 400 },
     );
   }
+
+  const lignesValides = idArticleQuantite.every(
+    (ligne) =>
+      ligne &&
+      Number.isInteger(ligne.idArticle) &&
+      Number.isInteger(ligne.quantite) &&
+      ligne.quantite > 0,
+  );
+
+  if (!lignesValides) {
+    return NextResponse.json(
+      { message: "Les articles ou leurs quantités sont invalides." },
+      { status: 400 },
+    );
+  }
+
   const idsArticles = idArticleQuantite.map((ligne) => ligne.idArticle);
 
   const [articlesEnBase] = await pool.query(
@@ -57,15 +73,16 @@ export async function POST(request) {
   });
 
   const connexion = await pool.getConnection();
+  const numeroCommande = `CMD-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 
   try {
     await connexion.beginTransaction();
 
     const [commandeCreee] = await connexion.query(
       `INSERT INTO commandes
-      (date_commande, frais_livraison,statut_commande, id_utilisateur)
-     VALUES (NOW(), ?, ?, ?)`,
-      [0, "en_preparation", session.idUtilisateur],
+      (date_commande, numero_commande, frais_livraison, statut_commande, id_utilisateur)
+     VALUES (NOW(), ?, ?, ?, ?)`,
+      [numeroCommande, 0, "en_preparation", session.idUtilisateur],
     );
 
     for (const ligne of lignesCommande) {

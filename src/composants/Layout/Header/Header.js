@@ -5,6 +5,7 @@ import styles from "./Header.module.css";
 import Link from "next/link";
 import { getSession } from "@/lib/session";
 import BoutonPanier from "@/composants/Panier/BoutonPanier";
+import MenuMobile from "../MenuMobile/MenuMobile";
 
 export default async function Header() {
   const session = await getSession();
@@ -15,14 +16,17 @@ export default async function Header() {
           <Link href="/">
             <Logo />
           </Link>
-          <nav className={styles["nav-header"]}>
+          <nav className={`${styles["nav-header"]} d-none d-lg-flex`}>
             <Link href="/">Accueil</Link>
             <Link href="/catalogue">Catalogue</Link>
           </nav>
-          <div className={styles["bloc-espace-client-panier"]}>
+          <div
+            className={`${styles["bloc-espace-client-panier"]} d-none d-lg-flex`}
+          >
             <MenuEspaceClient session={session} />
             <BoutonPanier session={session} />
           </div>
+          <MenuMobile session={session} />
         </Container>
       </header>
     </>

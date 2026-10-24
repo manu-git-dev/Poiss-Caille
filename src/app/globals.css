@@ -78,6 +78,18 @@ main {
   padding: 20px;
 }
 
+@media (max-width: 767.98px) {
+  main {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  main {
+    padding: 24px;
+  }
+}
+
 a {
   text-decoration: none;
   color: var(--color-text);
