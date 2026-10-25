@@ -26,7 +26,7 @@
   margin-bottom: 20px;
   border-radius: 50%;
   background-color: var(--color-success);
-  color: var(--color-surface);
+  color: var(--color-success);
   font-size: 36px;
   font-weight: var(--font-weight-bold);
 }

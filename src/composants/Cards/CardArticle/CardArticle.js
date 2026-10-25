@@ -18,7 +18,6 @@ export default function CardArticle({ article }) {
           height={300}
           className={styles["image-article"]}
         />
-
         <p className={styles["categorie-article"]}>{article.nom_categorie}</p>
         <h3 className={styles["nom-article"]}>{article.nom_article}</h3>
         <p className={styles["avis-article"]}>Aucun Avis</p>
