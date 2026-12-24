@@ -1,6 +1,6 @@
 import { Container } from "react-bootstrap";
 import PageHistoriqueCommandes from "./PageHistoriqueCommandes";
-import styles from "./historiquecommande.module.css";
+import styles from "./historique-commandes.module.css";
 import { getSession } from "@/lib/session";
 import { redirect } from "next/navigation";
 

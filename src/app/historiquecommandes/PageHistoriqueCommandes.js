@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Table } from "react-bootstrap";
-import styles from "./historiquecommande.module.css";
+import styles from "./historique-commandes.module.css";
 
 export default function PageHistoriqueCommandes() {
   const [commandes, setCommandes] = useState([]);

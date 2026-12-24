@@ -27,7 +27,7 @@ export default function CatalogueClient({ articles, categories }) {
 
         <div className="row g-3 align-items-end justify-content-center">
           <div className="col-12 col-md-8 col-lg-6">
-            <FormLabel>Recherche un article</FormLabel>
+            <FormLabel>Rechercher un article</FormLabel>
             <Form.Control
               type="search"
               value={inputRecherche}
@@ -61,7 +61,7 @@ export default function CatalogueClient({ articles, categories }) {
       <div className="row g-4 mt-2">
         <aside className="col-lg-3 d-none d-lg-block">
           <div className={styles["filtre-categorie"]}>
-            <p className="">Filtrer par catégories :</p>
+            <p className="">Filtrer par catégorie :</p>
             {categories.map((categorie) => (
               <FormCheck
                 key={categorie.id_categorie}

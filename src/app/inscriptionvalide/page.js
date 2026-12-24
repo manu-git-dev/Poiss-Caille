@@ -7,9 +7,9 @@ export default function InscriptionValide() {
   return (
     <Container className={styles["bloc-container"]}>
       <section className="d-flex flex-column gap-4 align-items-center justify-content-center h-100 ">
-        <h1>Votre inscription à bien été effectuée.</h1>
+        <h1>Votre inscription a bien été effectuée.</h1>
         <h2>
-          L'équipe Poiss'Caille vous remercie pour votre inscription et vous
+          L&apos;équipe Poiss&apos;Caille vous remercie pour votre inscription et vous
           souhaite la bienvenue !
         </h2>
         <Link href={"/connexion"}>

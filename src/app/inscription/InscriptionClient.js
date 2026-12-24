@@ -69,10 +69,10 @@ export default function InscriptionClient() {
             <Form.Control type="text" placeholder="Doe" name="nom" required />
           </Form.Group>{" "}
           <Form.Group className="mb-3 ">
-            <Form.Label>Adresse mail :</Form.Label>
+            <Form.Label>Adresse e-mail :</Form.Label>
             <Form.Control
               type="email"
-              placeholder="Veuillez saisir votre adresse-mail"
+              placeholder="Veuillez saisir votre adresse e-mail"
               name="mail"
               required
             />

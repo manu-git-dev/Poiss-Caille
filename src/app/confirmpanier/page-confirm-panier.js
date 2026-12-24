@@ -1,7 +1,7 @@
 "use client";
 import BoutonSecondaire from "@/composants/Boutons/BoutonSecondaire/BoutonSecondaire";
 import Link from "next/link";
-import InfosCommande from "./infos-command";
+import InfosCommande from "./infos-commande";
 import LivraisonAchat from "./livraison-achat";
 import styles from "./confirm-panier.module.css";
 import { usePanier } from "@/context/PanierContext";
@@ -20,7 +20,7 @@ export default function PageConfirmPanier() {
         <span>Votre panier est vide.</span>
       ) : (
         <>
-          <h2 className="mb-4">Récupilatif de votre commande : </h2>
+          <h2 className="mb-4">Récapitulatif de votre commande : </h2>
           <div className="mb-4">
             <InfosCommande />
           </div>

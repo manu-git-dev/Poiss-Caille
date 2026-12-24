@@ -25,10 +25,10 @@ export default function ArticlePanier({ articlePanier }) {
           onClick={() => diminuerQuantite(articlePanier.id_article)}
         >
           <Image
-            src={"/icons/minus.png"}
+            src={"/icons/Minus.png"}
             width={20}
             height={20}
-            alt="icon moins"
+            alt="Diminuer la quantité"
           />
         </button>
         <span className={styles["quantite-article"]}>
@@ -42,7 +42,7 @@ export default function ArticlePanier({ articlePanier }) {
             src={"/icons/add.png"}
             width={20}
             height={20}
-            alt="icon moins"
+            alt="Augmenter la quantité"
           />
         </button>
         <button
@@ -53,7 +53,7 @@ export default function ArticlePanier({ articlePanier }) {
             src={"/icons/corbeille.png"}
             width={35}
             height={35}
-            alt="icon moins"
+            alt="Supprimer cet article"
           />
         </button>
       </div>

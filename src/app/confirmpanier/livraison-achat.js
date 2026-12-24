@@ -19,7 +19,7 @@ export default function LivraisonAchat() {
     quantite: article.quantite,
   }));
 
-  async function procederPayement() {
+  async function procederPaiement() {
     setMessageErreur("");
     setModalOuverte(true);
     setPaiementEnCours(true);
@@ -52,7 +52,7 @@ export default function LivraisonAchat() {
 
       setModalOuverte(false);
       reinitialiserPanier();
-      router.push("/payementvalid");
+      router.push("/paiement-valide");
     } catch (erreur) {
       console.error("Erreur lors du paiement :", erreur);
       setModalOuverte(false);
@@ -82,7 +82,7 @@ export default function LivraisonAchat() {
           />
         </Form.Group>
         <Form.Group className="mb-3 ">
-          <Form.Label>Code Postal</Form.Label>
+          <Form.Label>Code postal :</Form.Label>
           <Form.Control
             type="name"
             placeholder="Veuillez saisir votre code postal"
@@ -100,8 +100,8 @@ export default function LivraisonAchat() {
       </Form>
       <div className="col-12 d-flex justify-content-center">
         <BoutonPrincipal
-          texte={`Proceder au payement - ${prixTotalPanier.toFixed(2)} €`}
-          onClick={procederPayement}
+          texte={`Procéder au paiement - ${prixTotalPanier.toFixed(2)} €`}
+          onClick={procederPaiement}
         />
       </div>
 
@@ -124,7 +124,7 @@ export default function LivraisonAchat() {
         <Modal.Header>
           <Modal.Title>
             {paiementEnCours
-              ? "Payement en cours"
+              ? "Paiement en cours"
               : "Transaction effectuée"}{" "}
           </Modal.Title>
         </Modal.Header>

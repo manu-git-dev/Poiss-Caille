@@ -38,11 +38,11 @@ export default function InfoArticle({ article }) {
       <div>
         <div className="row col-12 d-flex justify-content-center my-4">
           <div className="col-8 my-4">
-            <h3>Caractéristiques technique : </h3>
+            <h3>Caractéristiques techniques :</h3>
             <p>{article.caracteristique_article}</p>
           </div>
           <div className="col-8 my-4">
-            <h3>Description du produit : </h3>
+            <h3>Description du produit :</h3>
             <p>{article.description_article}</p>
           </div>
         </div>

@@ -2,7 +2,7 @@ import { Container, Table } from "react-bootstrap";
 import { notFound, redirect } from "next/navigation";
 import pool from "@/lib/db";
 import { getSession } from "@/lib/session";
-import styles from "../historiquecommande.module.css"
+import styles from "../historique-commandes.module.css"
 
 export default async function DetailCommande({ params }) {
   const { id } = await params;

@@ -20,7 +20,7 @@ export default function CardArticle({ article }) {
         />
         <p className={styles["categorie-article"]}>{article.nom_categorie}</p>
         <h3 className={styles["nom-article"]}>{article.nom_article}</h3>
-        <p className={styles["avis-article"]}>Aucun Avis</p>
+        <p className={styles["avis-article"]}>Aucun avis</p>
         <div className={styles["bloc-prix"]}>
           <span className={styles["prix-article-apres-reduction"]}>
             {Number(article.prix_article).toFixed(2)} €

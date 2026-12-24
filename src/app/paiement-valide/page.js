@@ -1,10 +1,10 @@
 import { getSession } from "@/lib/session";
 import Link from "next/link";
 import { Container } from "react-bootstrap";
-import styles from "./payementvalid.module.css";
+import styles from "./paiement-valide.module.css";
 import { redirect } from "next/navigation";
 
-export default async function PayementValid() {
+export default async function PaiementValide() {
   const session = await getSession();
 
   if (!session?.idUtilisateur) {
